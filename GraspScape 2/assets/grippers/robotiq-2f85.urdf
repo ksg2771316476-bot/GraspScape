@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="robotiq-2f85">
+  <!-- GraspScape simplified parallel-jaw collision model. See README.md for sources. -->
+  <link name="base">
+    <collision name="bridge">
+      <origin xyz="0 0 0.073" />
+      <geometry>
+        <box size="0.132 0.057 0.029" />
+      </geometry>
+    </collision>
+    <visual name="bridge">
+      <origin xyz="0 0 0.073" />
+      <geometry>
+        <box size="0.132 0.057 0.029" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="left">
+    <collision name="pad_l">
+      <origin xyz="-0.0035 0 0" />
+      <geometry>
+        <box size="0.007 0.02 0.016" />
+      </geometry>
+    </collision>
+    <visual name="pad_l">
+      <origin xyz="-0.0035 0 0" />
+      <geometry>
+        <box size="0.007 0.02 0.016" />
+      </geometry>
+    </visual>
+    <collision name="arm_l">
+      <origin xyz="-0.011 0 0.031" />
+      <geometry>
+        <box size="0.01 0.018 0.058" />
+      </geometry>
+    </collision>
+    <visual name="arm_l">
+      <origin xyz="-0.011 0 0.031" />
+      <geometry>
+        <box size="0.01 0.018 0.058" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="right">
+    <collision name="pad_r">
+      <origin xyz="0.0035 0 0" />
+      <geometry>
+        <box size="0.007 0.02 0.016" />
+      </geometry>
+    </collision>
+    <visual name="pad_r">
+      <origin xyz="0.0035 0 0" />
+      <geometry>
+        <box size="0.007 0.02 0.016" />
+      </geometry>
+    </visual>
+    <collision name="arm_r">
+      <origin xyz="0.011 0 0.031" />
+      <geometry>
+        <box size="0.01 0.018 0.058" />
+      </geometry>
+    </collision>
+    <visual name="arm_r">
+      <origin xyz="0.011 0 0.031" />
+      <geometry>
+        <box size="0.01 0.018 0.058" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="left_slide" type="prismatic">
+    <parent link="base" />
+    <child link="left" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="0.0425" velocity="0.235" effort="40" />
+  </joint>
+  <joint name="right_slide" type="prismatic">
+    <parent link="base" />
+    <child link="right" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="0.0425" velocity="0.235" effort="40" />
+    <mimic joint="left_slide" multiplier="1" />
+  </joint>
+</robot>
